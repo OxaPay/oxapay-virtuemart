@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<extension version="1.0" type="plugin" group="vmpayment" method="upgrade">
+  <name>VM Payment - OxaPay Crypto Payment Gateway</name>
+  <creationDate>April 9th 2025</creationDate>
+  <author>OxaPay</author>
+  <authorUrl>https://www.oxapay.com</authorUrl>
+  <copyright>Copyright (C) 2023</copyright>
+  <license>https://www.gnu.org/licenses/gpl-3.0.html</license>
+  <version>1.0.0</version>
+  <description>OxaPay crypto payment plugin</description>
+
+  <files>
+    <filename plugin="oxapay">oxapay.php</filename>
+    <folder>language</folder>
+  </files>
+
+  <vmconfig>
+    <fields name="params">
+      <fieldset name="basic">
+        <field type="spacer" default="VMPAYMENT_OXAPAY_CREDENTIALS_LABEL" level="level1" />
+        <field name="merchant_key" type="text" label="VMPAYMENT_OXAPAY_API_KEY_LABEL" description="VMPAYMENT_OXAPAY_API_KEY_DESCRIPTION"/>
+        <field
+                name="lifetime"
+                type="number"
+                min="15"
+                max="2880"
+                step="1"
+                default="60"
+                label="VMPAYMENT_OXAPAY_LIFETIME_LABEL"
+                description="VMPAYMENT_OXAPAY_LIFETIME_DESCRIPTION"
+        />
+        <field name="mixed_payment" type="checkbox" label="VMPAYMENT_OXAPAY_MIXED_LABEL" description="VMPAYMENT_OXAPAY_MIXED_DESCRIPTION" multiple="true"></field>
+        <field name="fee_payer" type="checkbox" label="VMPAYMENT_OXAPAY_FEE_LABEL" description="VMPAYMENT_OXAPAY_FEE_DESCRIPTION" multiple="true"></field>
+        <field name="sandbox" type="checkbox" label="VMPAYMENT_OXAPAY_SANDBOX_LABEL" description="VMPAYMENT_OXAPAY_SANDBOX_DESCRIPTION" multiple="true"></field>
+        <field name="pending_status" type="vmorderstate" scope="com_virtuemart" label="VMPAYMENT_OXAPAY_PENDING_STATUS_LABEL" description="VMPAYMENT_OXAPAY_PENDING_STATUS_DESCRIPTION" default="P" />
+        <field name="completed_status" type="vmorderstate" scope="com_virtuemart" label="VMPAYMENT_OXAPAY_COMPLETED_STATUS_LABEL" description="VMPAYMENT_OXAPAY_COMPLETED_STATUS_DESCRIPTION" default="C" />
+        <field name="expired_status" type="vmorderstate" scope="com_virtuemart" label="VMPAYMENT_OXAPAY_EXPIRED_STATUS_LABEL" description="VMPAYMENT_OXAPAY_EXPIRED_STATUS_DESCRIPTION" default="X" />
+        <field name="failed_status" type="vmorderstate" scope="com_virtuemart" label="VMPAYMENT_OXAPAY_FAILED_STATUS_LABEL" description="VMPAYMENT_OXAPAY_FAILED_STATUS_DESCRIPTION" default="D" />
+      </fieldset>
+    </fields>
+  </vmconfig>
+  <updateservers>
+    <server type="extension" name="VirtueMart plg_vmpayment_oxapay Update Site"><![CDATA[http://virtuemart.net/releases/vm3/plg_vmpayment_oxapay_update.xml]]></server>
+  </updateservers>
+</extension>
